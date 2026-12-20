@@ -39,6 +39,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     prop.halium
 
+# IStats/default, which system_server serves on Android
+PRODUCT_PACKAGES += \
+    halium-stats-service
+
+# New in Android 17: mediaserver fetches its codec list from this lazy service
+# and waits for it without a timeout
+PRODUCT_PACKAGES += \
+    mediacodeclist_generator
+
 # Keymaster
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
