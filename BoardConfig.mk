@@ -58,3 +58,8 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 BOARD_VNDK_VERSION := current
 
 BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
+
+# Android 17's libion is a stub whose every call fails unless this is set, and
+# the vendor gralloc of older devices (PowerVR on the Mindphone) is loaded into
+# host processes through libhybris with the GSI's libion, where it needs ION.
+$(call soong_config_set_bool,libion,legacy_impl,true)
